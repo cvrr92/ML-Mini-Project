@@ -1,0 +1,22 @@
+[
+  "age",
+  "previous_sem_gpa",
+  "attendance_pct",
+  "study_hours_weekly",
+  "lms_logins_weekly",
+  "discussion_posts",
+  "assignment_timeliness_ratio",
+  "midterm_score",
+  "sleep_hours",
+  "gender_Female",
+  "gender_Male",
+  "parent_education_Bachelor",
+  "parent_education_High School",
+  "parent_education_Master",
+  "parent_education_Phd",
+  "parent_education_Primary",
+  "tutoring_No",
+  "tutoring_Yes",
+  "extracurricular_No",
+  "extracurricular_Yes"
+]

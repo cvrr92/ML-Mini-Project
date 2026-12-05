@@ -1,0 +1,14 @@
+{
+  "risk_threshold": 0.81,
+  "medium_threshold": 0.405,
+  "xgb_threshold": 0.5,
+  "tier_order": [
+    "F",
+    "D",
+    "C",
+    "B",
+    "A",
+    "O"
+  ],
+  "onnx_file": "mlp_at_risk_int8.onnx"
+}

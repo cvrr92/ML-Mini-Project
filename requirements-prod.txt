@@ -1,0 +1,17 @@
+# Python 3.12 is required for the pinned model dependencies.
+# Keep these versions aligned with the environment that trained the models.
+scikit-learn==1.6.1
+xgboost==3.4.1
+onnxruntime==1.32.0
+shap==0.54.1
+
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+
+# Data
+pandas>=2.0
+numpy>=1.26
+joblib

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 112" role="img" aria-label="GLA University Mathura Academic Crest">
+  <rect x="4" y="4" width="452" height="104" rx="14" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
+  <circle cx="54" cy="56" r="34" fill="#1e3a8a"/>
+  <circle cx="54" cy="56" r="29" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="54" y="62" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="18" font-weight="bold">GLA</text>
+  <text x="275" y="40" text-anchor="middle" fill="#1e3a8a" font-family="Georgia, serif" font-size="17" font-weight="bold">GLA UNIVERSITY, MATHURA</text>
+  <text x="275" y="61" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600">Institute of Engineering &amp; Technology</text>
+  <text x="275" y="81" text-anchor="middle" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="9.5">Dept. of Computer Engineering &amp; Applications · B.Tech CSE (AI &amp; ML)</text>
+</svg>

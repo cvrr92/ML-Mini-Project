@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <style>
+      .blk { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; rx: 10; }
+      .mdl { fill: #eef2ff; stroke: #4f46e5; stroke-width: 2; rx: 10; }
+      .out { fill: #ecfdf5; stroke: #059669; stroke-width: 2; rx: 10; }
+      .t { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .s { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .e { stroke: #4f46e5; stroke-width: 2; fill: none; marker-end: url(#arr3); }
+    </style>
+  </defs>
+  <rect width="980" height="390" fill="#ffffff"/>
+
+  <rect class="blk" x="24" y="130" width="168" height="120" rx="10"/>
+  <text class="t" x="108" y="164">Raw Cohort Input</text>
+  <text class="s" x="108" y="185">13 Feature Columns</text>
+  <text class="s" x="108" y="203">+ Optional ID</text>
+  <text class="s" x="108" y="221">CSV Sanitization</text>
+
+  <rect class="blk" x="236" y="110" width="215" height="160" rx="10"/>
+  <text class="t" x="343" y="142">ColumnTransformer</text>
+  <text class="s" x="343" y="168">9 Numeric Features:</text>
+  <text class="s" x="343" y="184">Median Impute + StandardScaler</text>
+  <text class="s" x="343" y="212">4 Categorical Features:</text>
+  <text class="s" x="343" y="228">Mode Impute + OneHotEncoder</text>
+  <text class="s" x="343" y="252">Output: 20 float32 cols</text>
+
+  <rect class="mdl" x="500" y="26" width="215" height="72" rx="10"/>
+  <text class="t" x="607" y="54">ONNX Int8 MLP</text>
+  <text class="s" x="607" y="74">Sigmoid(logit) -> Risk Score [0..1]</text>
+
+  <rect class="mdl" x="500" y="114" width="215" height="72" rx="10"/>
+  <text class="t" x="607" y="142">XGBoost Tier Classifier</text>
+  <text class="s" x="607" y="162">Multi-class Grade (F..O)</text>
+
+  <rect class="mdl" x="500" y="202" width="215" height="72" rx="10"/>
+  <text class="t" x="607" y="230">XGBoost GPA Regressor</text>
+  <text class="s" x="607" y="250">Clipped Final GPA [0..10]</text>
+
+  <rect class="mdl" x="500" y="290" width="215" height="72" rx="10"/>
+  <text class="t" x="607" y="318">SHAP TreeExplainer</text>
+  <text class="s" x="607" y="338">Per-Student &amp; Cohort Drivers</text>
+
+  <rect class="out" x="765" y="110" width="190" height="160" rx="10"/>
+  <text class="t" x="860" y="146">Structured Response</text>
+  <text class="s" x="860" y="172">Risk Tier (Low/Med/High)</text>
+  <text class="s" x="860" y="191">Threshold 0.81 / 0.405</text>
+  <text class="s" x="860" y="210">Predicted Grade &amp; GPA</text>
+  <text class="s" x="860" y="229">Top-K Drivers + Timing</text>
+
+  <path class="e" d="M 192 190 L 236 190"/>
+  <path class="e" d="M 451 155 L 500 62"/>
+  <path class="e" d="M 451 175 L 500 150"/>
+  <path class="e" d="M 451 205 L 500 238"/>
+  <path class="e" d="M 451 230 L 500 326"/>
+  <path class="e" d="M 715 62 L 765 148"/>
+  <path class="e" d="M 715 150 L 765 172"/>
+  <path class="e" d="M 715 238 L 765 202"/>
+  <path class="e" d="M 715 326 L 765 234"/>
+</svg>

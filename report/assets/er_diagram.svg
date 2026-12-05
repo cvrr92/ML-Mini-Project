@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .zone-mem { fill: #f8fafc; stroke: #4f46e5; stroke-width: 1.8; stroke-dasharray: 8 5; rx: 14; }
+      .zone-ls { fill: #fefce8; stroke: #d97706; stroke-width: 1.8; stroke-dasharray: 8 5; rx: 14; }
+      .zone-title { font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .ent-box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.5; rx: 8; }
+      .ent-head { fill: #1e293b; }
+      .ent-head-ls { fill: #92400e; }
+      .ent-head-rule { fill: #065f46; }
+      .ent-name { fill: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
+      .attr { fill: #1e293b; font-size: 10.5px; font-family: Consolas, monospace; }
+      .pk { fill: #4f46e5; font-weight: 700; }
+      .fk { fill: #0369a1; font-weight: 700; }
+      .rel-line { fill: none; stroke: #334155; stroke-width: 1.7; }
+      .rel-dash { fill: none; stroke: #b45309; stroke-width: 1.6; stroke-dasharray: 5 4; }
+      .rel-lbl { fill: #0f172a; font-size: 10px; font-weight: 600; background: #ffffff; }
+      .legend-txt { fill: #334155; font-size: 10.5px; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="790" fill="#ffffff"/>
+
+  <!-- Zone A: In-Memory FastAPI & ML Scoring Pipeline -->
+  <rect class="zone-mem" x="18" y="16" width="1084" height="504" rx="14"/>
+  <text class="zone-title" x="34" y="40" fill="#3730a3">ZONE A: TRANSIENT IN-MEMORY SERVER PIPELINE (FASTAPI + ONNX / XGBOOST / SHAP — ZERO SERVER DISK STORAGE)</text>
+
+  <!-- Zone B: Browser localStorage -->
+  <rect class="zone-ls" x="18" y="558" width="1084" height="170" rx="14"/>
+  <text class="zone-title" x="34" y="580" fill="#92400e">ZONE B: CLIENT-SIDE BROWSER PERSISTENCE (window.localStorage — IDS, NOTES &amp; PREFERENCES ONLY)</text>
+
+  <!-- Entity 1: COHORT_UPLOAD -->
+  <g transform="translate(36, 62)">
+    <rect class="ent-box" width="230" height="158" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L222 0 Q230 0 230 8 L230 28 L0 28 Z" class="ent-head"/>
+    <text class="ent-name" x="12" y="18">COHORT_UPLOAD</text>
+    <text class="attr" x="10" y="46"><tspan class="pk">PK</tspan> upload_id : UUID</text>
+    <text class="attr" x="10" y="63">   file_name : VARCHAR(128)</text>
+    <text class="attr" x="10" y="80">   row_count : INT (1..5000)</text>
+    <text class="attr" x="10" y="97">   role_context : ENUM(ed|adm)</text>
+    <text class="attr" x="10" y="114">   risk_model : ENUM(onnx|xgb)</text>
+    <text class="attr" x="10" y="131">   inference_ms : FLOAT</text>
+    <text class="attr" x="10" y="148">   high_threshold : FLOAT(0.81)</text>
+  </g>
+
+  <!-- Entity 2: STUDENT_INPUT_RECORD -->
+  <g transform="translate(36, 260)">
+    <rect class="ent-box" width="256" height="252" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L248 0 Q256 0 256 8 L256 28 L0 28 Z" class="ent-head"/>
+    <text class="ent-name" x="12" y="18">STUDENT_INPUT_RECORD</text>
+    <text class="attr" x="10" y="45"><tspan class="pk">PK</tspan> record_index : INT</text>
+    <text class="attr" x="10" y="61"><tspan class="fk">FK</tspan> upload_id : UUID</text>
+    <text class="attr" x="10" y="77">   student_id_hash : TEXT?</text>
+    <text class="attr" x="10" y="93">   age : FLOAT [15..60]</text>
+    <text class="attr" x="10" y="109">   gender : ENUM(M|F)</text>
+    <text class="attr" x="10" y="125">   parent_education : ENUM</text>
+    <text class="attr" x="10" y="141">   previous_sem_gpa : [0..10]</text>
+    <text class="attr" x="10" y="157">   attendance_pct : [0..100]</text>
+    <text class="attr" x="10" y="173">   study_hours_weekly : [0..100]</text>
+    <text class="attr" x="10" y="189">   lms_logins_weekly : [0..200]</text>
+    <text class="attr" x="10" y="205">   discussion_posts : [0..200]</text>
+    <text class="attr" x="10" y="221">   assignment_timeliness : [0..1]</text>
+    <text class="attr" x="10" y="237">   midterm [0..100], sleep [0..24]</text>
+  </g>
+
+  <!-- Entity 3: PREDICTION_RESULT -->
+  <g transform="translate(390, 262)">
+    <rect class="ent-box" width="254" height="214" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L246 0 Q254 0 254 8 L254 28 L0 28 Z" class="ent-head"/>
+    <text class="ent-name" x="12" y="18">PREDICTION_RESULT</text>
+    <text class="attr" x="10" y="46"><tspan class="pk">PK</tspan> prediction_id : UUID</text>
+    <text class="attr" x="10" y="63"><tspan class="fk">FK</tspan> upload_id : UUID</text>
+    <text class="attr" x="10" y="80"><tspan class="fk">FK</tspan> record_index : INT</text>
+    <text class="attr" x="10" y="97">   student_id : VARCHAR(64)</text>
+    <text class="attr" x="10" y="114">   risk_score : FLOAT [0..1]</text>
+    <text class="attr" x="10" y="131">   risk_tier : ENUM(Low|Med|High)</text>
+    <text class="attr" x="10" y="148">   at_risk : BOOLEAN</text>
+    <text class="attr" x="10" y="165">   pass_probability : FLOAT</text>
+    <text class="attr" x="10" y="182">   predicted_grade : ENUM(O..F)</text>
+    <text class="attr" x="10" y="199">   predicted_gpa : FLOAT [0..10]</text>
+  </g>
+
+  <!-- Entity 4: COHORT_AUDIT_REPORT -->
+  <g transform="translate(390, 58)">
+    <rect class="ent-box" width="262" height="162" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L254 0 Q262 0 262 8 L262 28 L0 28 Z" class="ent-head"/>
+    <text class="ent-name" x="12" y="18">COHORT_AUDIT_REPORT (ADMIN)</text>
+    <text class="attr" x="10" y="46"><tspan class="pk">PK</tspan> audit_id : UUID</text>
+    <text class="attr" x="10" y="63"><tspan class="fk">FK</tspan> upload_id : UUID</text>
+    <text class="attr" x="10" y="80">   at_risk_count : INT</text>
+    <text class="attr" x="10" y="97">   at_risk_rate : FLOAT</text>
+    <text class="attr" x="10" y="114">   mean_predicted_gpa : FLOAT</text>
+    <text class="attr" x="10" y="131">   heatmap_matrix : JSON(6x3)</text>
+    <text class="attr" x="10" y="148">   global_shap_top10 : JSON[]</text>
+  </g>
+
+  <!-- Entity 5: SHAP_DRIVER -->
+  <g transform="translate(765, 272)">
+    <rect class="ent-box" width="315" height="148" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L307 0 Q315 0 315 8 L315 28 L0 28 Z" class="ent-head"/>
+    <text class="ent-name" x="12" y="18">SHAP_DRIVER (EXPLAINABILITY)</text>
+    <text class="attr" x="10" y="46"><tspan class="pk">PK</tspan> driver_id : UUID</text>
+    <text class="attr" x="10" y="63"><tspan class="fk">FK</tspan> prediction_id : UUID</text>
+    <text class="attr" x="10" y="80">   feature_name : VARCHAR(48)</text>
+    <text class="attr" x="10" y="97">   shap_value : FLOAT</text>
+    <text class="attr" x="10" y="114">   direction : ENUM(raises|lowers)</text>
+    <text class="attr" x="10" y="131">   rank_order : INT (1..10)</text>
+  </g>
+
+  <!-- Entity 6: SUPPORTIVE_ACTION_RULE -->
+  <g transform="translate(765, 58)">
+    <rect class="ent-box" width="315" height="155" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L307 0 Q315 0 315 8 L315 28 L0 28 Z" class="ent-head-rule"/>
+    <text class="ent-name" x="12" y="18">SUPPORTIVE_ACTION_RULE (ETHICS)</text>
+    <text class="attr" x="10" y="46"><tspan class="pk">PK</tspan> feature_key : VARCHAR(48)</text>
+    <text class="attr" x="10" y="63">   friendly_label : VARCHAR(64)</text>
+    <text class="attr" x="10" y="80">   category : ENUM(acad|behav|demo)</text>
+    <text class="attr" x="10" y="97">   actionable : BOOL (demo=FALSE)</text>
+    <text class="attr" x="10" y="114">   action_title : VARCHAR(96)</text>
+    <text class="attr" x="10" y="131">   action_detail : TEXT</text>
+  </g>
+
+  <!-- Zone B Entities -->
+  <!-- PLANNER_CARD -->
+  <g transform="translate(46, 594)">
+    <rect class="ent-box" width="310" height="118" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L302 0 Q310 0 310 8 L310 26 L0 26 Z" class="ent-head-ls"/>
+    <text class="ent-name" x="12" y="17">PLANNER_CARD (sri.planner.v1)</text>
+    <text class="attr" x="10" y="42"><tspan class="pk">PK</tspan> student_id : VARCHAR(64)</text>
+    <text class="attr" x="10" y="58">   status : ENUM(to_contact..resolved)</text>
+    <text class="attr" x="10" y="74">   due_date : DATE</text>
+    <text class="attr" x="10" y="90">   notes : TEXT, actions : JSON[]</text>
+    <text class="attr" x="10" y="106">   updated_at : ISO8601</text>
+  </g>
+
+  <!-- WATCHLIST_ITEM -->
+  <g transform="translate(415, 602)">
+    <rect class="ent-box" width="265" height="92" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L257 0 Q265 0 265 8 L265 26 L0 26 Z" class="ent-head-ls"/>
+    <text class="ent-name" x="12" y="17">WATCHLIST_ENTRY (sri.watchlist.v1)</text>
+    <text class="attr" x="10" y="45"><tspan class="pk">PK</tspan> student_id : VARCHAR(64)</text>
+    <text class="attr" x="10" y="63">   starred : BOOLEAN (TRUE)</text>
+    <text class="attr" x="10" y="80">   joined_by : student_id</text>
+  </g>
+
+  <!-- FILTER_PRESET -->
+  <g transform="translate(745, 594)">
+    <rect class="ent-box" width="335" height="118" rx="8"/>
+    <path d="M0 8 Q0 0 8 0 L327 0 Q335 0 335 8 L335 26 L0 26 Z" class="ent-head-ls"/>
+    <text class="ent-name" x="12" y="17">FILTER_PRESET (sri.presets.v1)</text>
+    <text class="attr" x="10" y="42"><tspan class="pk">PK</tspan> preset_id : VARCHAR(16)</text>
+    <text class="attr" x="10" y="58">   preset_name : VARCHAR(48)</text>
+    <text class="attr" x="10" y="74">   tier_filter, grade_filter : TEXT</text>
+    <text class="attr" x="10" y="90">   attendance_band : VARCHAR(16)</text>
+    <text class="attr" x="10" y="106">   watchlist_only : BOOLEAN</text>
+  </g>
+
+  <!-- Relationships & Crow's Foot Markers -->
+  <!-- COHORT_UPLOAD (1) -> STUDENT_INPUT_RECORD (1..N) -->
+  <path class="rel-line" d="M 151 220 L 151 260"/>
+  <line x1="143" y1="227" x2="159" y2="227" stroke="#334155" stroke-width="1.8"/>
+  <line x1="143" y1="232" x2="159" y2="232" stroke="#334155" stroke-width="1.8"/>
+  <path class="rel-line" d="M 144 260 L 151 249 L 158 260"/>
+  <text class="rel-lbl" x="162" y="245">1 : N contains</text>
+
+  <!-- COHORT_UPLOAD (1) -> COHORT_AUDIT_REPORT (0..1) -->
+  <path class="rel-line" d="M 266 135 L 390 135"/>
+  <line x1="274" y1="127" x2="274" y2="143" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="373" cy="135" r="4.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <line x1="383" y1="127" x2="383" y2="143" stroke="#334155" stroke-width="1.8"/>
+  <text class="rel-lbl" x="288" y="125">1 : 0..1 audits (Admin)</text>
+
+  <!-- STUDENT_INPUT_RECORD (1) <-> PREDICTION_RESULT (1) -->
+  <path class="rel-line" d="M 292 372 L 390 372"/>
+  <line x1="300" y1="364" x2="300" y2="380" stroke="#334155" stroke-width="1.8"/>
+  <line x1="305" y1="364" x2="305" y2="380" stroke="#334155" stroke-width="1.8"/>
+  <line x1="382" y1="364" x2="382" y2="380" stroke="#334155" stroke-width="1.8"/>
+  <line x1="377" y1="364" x2="377" y2="380" stroke="#334155" stroke-width="1.8"/>
+  <text class="rel-lbl" x="312" y="360">1 : 1 scores</text>
+
+  <!-- PREDICTION_RESULT (1) -> SHAP_DRIVER (1..N) -->
+  <path class="rel-line" d="M 644 345 L 765 345"/>
+  <line x1="652" y1="337" x2="652" y2="353" stroke="#334155" stroke-width="1.8"/>
+  <line x1="657" y1="337" x2="657" y2="353" stroke="#334155" stroke-width="1.8"/>
+  <path class="rel-line" d="M 765 338 L 753 345 L 765 352"/>
+  <text class="rel-lbl" x="668" y="334">1 : N explains</text>
+
+  <!-- SHAP_DRIVER (N) -> SUPPORTIVE_ACTION_RULE (0..1) -->
+  <path class="rel-line" d="M 922 272 L 922 213"/>
+  <path class="rel-line" d="M 915 272 L 922 260 L 929 272"/>
+  <circle cx="922" cy="227" r="4.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <line x1="914" y1="219" x2="930" y2="219" stroke="#334155" stroke-width="1.8"/>
+  <text class="rel-lbl" x="932" y="246">N : 0..1 maps (if non-demo)</text>
+
+  <!-- Cross-Boundary Client Joins: PREDICTION_RESULT -> PLANNER_CARD & WATCHLIST -->
+  <path class="rel-dash" d="M 465 476 L 465 540 L 201 540 L 201 594"/>
+  <path class="rel-dash" d="M 520 476 L 520 602"/>
+  <path class="rel-dash" d="M 520 540 L 542 540"/>
+  <rect x="542" y="530" width="446" height="20" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+  <text class="rel-lbl" x="552" y="543" fill="#92400e">Matched in browser via student_id (no raw features stored in localStorage)</text>
+
+  <!-- Legend Footer -->
+  <rect x="18" y="738" width="1084" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="legend-txt" x="32" y="763"><tspan class="pk">PK</tspan> Primary Key   |   <tspan class="fk">FK</tspan> Foreign Key   |   ──||── Exactly One   |   ──|o── Zero or One   |   ──|&lt;── One or Many   |   - - - - Logical Client-Side ID Join</text>
+</svg>
